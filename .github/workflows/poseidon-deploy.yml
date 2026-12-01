@@ -2,6 +2,9 @@ name: Build and Deploy To Poseidon
 
 on:
   workflow_call:
+    secrets:
+      POSEIDON_URL: { required: true }
+      POSEIDON_SECRET: { required: true }
 
 env:
   REGISTRY: ghcr.io
