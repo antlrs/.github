@@ -40,7 +40,8 @@ jobs:
       - name: Generate image tag
         id: image
         run: |
-          TAG="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.ref_name }}-${GITHUB_SHA::7}"
+          BRANCH="${GITHUB_REF_NAME//[^A-Za-z0-9_.-]/-}"
+          TAG="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${BRANCH}-${GITHUB_SHA::7}"
           echo "tag=$TAG" >> $GITHUB_OUTPUT
           echo "Building: $TAG"
 
